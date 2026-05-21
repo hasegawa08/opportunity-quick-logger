@@ -1,0 +1,125 @@
+<template>
+    <lightning-card title="商談一覧" icon-name="standard:opportunity">
+        <div slot="actions">
+            <lightning-button-icon
+                icon-name="utility:refresh"
+                alternative-text="更新"
+                onclick={handleRefresh}
+            ></lightning-button-icon>
+        </div>
+
+        <!-- フィルターエリア -->
+        <div class="slds-p-horizontal_medium slds-p-bottom_small filter-bar">
+            <lightning-layout multiple-rows>
+                <!-- フェーズフィルター -->
+                <lightning-layout-item size="12" medium-device-size="4" padding="around-small">
+                    <lightning-combobox
+                        name="phaseFilter"
+                        label="フェーズ"
+                        placeholder="すべてのフェーズ"
+                        options={phaseOptions}
+                        value={selectedPhase}
+                        onchange={handlePhaseChange}
+                    ></lightning-combobox>
+                </lightning-layout-item>
+
+                <!-- 担当者フィルター -->
+                <lightning-layout-item size="12" medium-device-size="4" padding="around-small">
+                    <lightning-combobox
+                        name="ownerFilter"
+                        label="担当者"
+                        placeholder="すべての担当者"
+                        options={ownerOptions}
+                        value={selectedOwner}
+                        onchange={handleOwnerChange}
+                    ></lightning-combobox>
+                </lightning-layout-item>
+
+                <!-- リセットボタン -->
+                <lightning-layout-item size="12" medium-device-size="4" padding="around-small" class="slds-grid slds-align_absolute-center filter-reset">
+                    <lightning-button
+                        label="フィルターをリセット"
+                        icon-name="utility:clear"
+                        onclick={handleResetFilter}
+                    ></lightning-button>
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+
+        <!-- 商談リスト -->
+        <div class="slds-p-horizontal_medium">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="読み込み中" size="medium"></lightning-spinner>
+            </template>
+
+            <template if:false={isLoading}>
+                <template if:true={hasOpportunities}>
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th scope="col"><div class="slds-truncate">商談名</div></th>
+                                <th scope="col"><div class="slds-truncate">取引先名</div></th>
+                                <th scope="col"><div class="slds-truncate">フェーズ</div></th>
+                                <th scope="col"><div class="slds-truncate">金額</div></th>
+                                <th scope="col"><div class="slds-truncate">成約予定日</div></th>
+                                <th scope="col"><div class="slds-truncate">担当者</div></th>
+                                <th scope="col"><div class="slds-truncate">操作</div></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={filteredOpportunities} for:item="opp">
+                                <tr key={opp.Id}>
+                                    <td>
+                                        <a href={opp.recordUrl} target="_blank" class="slds-truncate">{opp.Name}</a>
+                                    </td>
+                                    <td><div class="slds-truncate">{opp.AccountName}</div></td>
+                                    <td>
+                                        <lightning-badge
+                                            label={opp.StageName}
+                                            class={opp.stageBadgeClass}
+                                        ></lightning-badge>
+                                    </td>
+                                    <td><div class="slds-truncate">{opp.AmountFormatted}</div></td>
+                                    <td><div class="slds-truncate">{opp.CloseDate}</div></td>
+                                    <td><div class="slds-truncate">{opp.OwnerName}</div></td>
+                                    <td>
+                                        <lightning-button
+                                            label="＋ 記録"
+                                            variant="brand-outline"
+                                            data-id={opp.Id}
+                                            data-name={opp.Name}
+                                            onclick={handleOpenModal}
+                                            class="log-button"
+                                        ></lightning-button>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                    <div class="slds-p-top_small slds-text-color_weak slds-text-align_right">
+                        {filteredCount}件 / 全{totalCount}件
+                    </div>
+                </template>
+
+                <template if:false={hasOpportunities}>
+                    <div class="slds-illustration slds-illustration_small slds-p-vertical_large">
+                        <div class="slds-text-longform">
+                            <p class="slds-text-heading_medium">該当する商談がありません</p>
+                            <p class="slds-text-body_regular">フィルター条件を変更してください。</p>
+                        </div>
+                    </div>
+                </template>
+            </template>
+        </div>
+
+        <!-- モーダル -->
+        <template if:true={isModalOpen}>
+            <c-quick-log-modal
+                opportunity-id={selectedOppId}
+                opportunity-name={selectedOppName}
+                onclose={handleCloseModal}
+                onsaved={handleSaved}
+            ></c-quick-log-modal>
+        </template>
+    </lightning-card>
+</template>

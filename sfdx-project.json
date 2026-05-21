@@ -1,0 +1,21 @@
+{
+  "packageDirectories": [
+    {
+      "versionName": "ver 0.1",
+      "versionNumber": "0.1.0.NEXT",
+      "path": "force-app",
+      "default": true,
+      "package": "Opportunity Quick Logger",
+      "versionDescription": "商談一覧から活動・Chatter・行動をすばやく記録できるLWCコンポーネントです。\n\n【機能】\n・商談一覧のフェーズ・担当者フィルタリング\n・活動の記録（電話・訪問・メール等）\n・ToDo登録\n・行動（カレンダー）登録\n・Chatter投稿\n\n【免責事項】\n本パッケージはKLever株式会社が無償で提供するものです。\nご利用にあたっては以下をご了承ください。\n・本パッケージの利用により生じた損害について、提供者は一切の責任を負いません。\n・動作保証・サポートは提供しておりません。\n・お客様の環境への適合性は事前にサンドボックス環境にてご確認ください。\n・インストール・設定・運用はお客様の責任においてお願いいたします。"
+    }
+  ],
+  "name": "opp-quick-logger",
+  "namespace": "",
+  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sourceApiVersion": "66.0",
+  "packageAliases": {
+    "Opportunity Quick Logger": "0HoQ900000000HlKAI",
+    "Opportunity Quick Logger@0.1.0-1": "04tQ9000000Xq4fIAC",
+    "Opportunity Quick Logger@0.1.0-2": "04tQ9000000XqHZIA0"
+  }
+}

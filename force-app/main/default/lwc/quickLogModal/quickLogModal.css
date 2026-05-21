@@ -1,0 +1,39 @@
+.tab-bar {
+    display: flex;
+    border-bottom: 2px solid #dddbda;
+    gap: 0;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: #706e6b;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.tab-btn:hover {
+    color: #0176d3;
+}
+
+.tab-btn_active {
+    color: #0176d3;
+    font-weight: 600;
+    border-bottom-color: #0176d3;
+}
+
+.modal-subtitle {
+    color: #ffffff99;
+}
+
+:host {
+    display: block;
+}

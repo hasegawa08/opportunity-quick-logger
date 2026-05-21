@@ -1,0 +1,181 @@
+<template>
+    <section
+        role="dialog"
+        tabindex="-1"
+        aria-modal="true"
+        aria-label="活動・Chatter記録"
+        class="slds-modal slds-fade-in-open"
+    >
+        <div class="slds-modal__container">
+            <!-- ヘッダー -->
+            <header class="slds-modal__header">
+                <button
+                    class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                    title="閉じる"
+                    onclick={handleClose}
+                >
+                    <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                </button>
+                <h2 class="slds-modal__title slds-hyphenate">
+                    <lightning-icon icon-name="standard:opportunity" size="small" class="slds-m-right_x-small"></lightning-icon>
+                    {opportunityName}
+                </h2>
+                <p class="slds-text-body_small slds-m-top_xx-small modal-subtitle">活動・Chatterを記録</p>
+            </header>
+
+            <!-- ボディ -->
+            <div class="slds-modal__content slds-p-around_medium">
+
+                <!-- タブ切り替え -->
+                <div class="tab-bar slds-m-bottom_medium">
+                    <button
+                        class={tabClassActivity}
+                        onclick={handleTabActivity}
+                    >
+                        <lightning-icon icon-name="standard:task" size="x-small" class="slds-m-right_xx-small"></lightning-icon>
+                        活動
+                    </button>
+                    <button
+                        class={tabClassChatter}
+                        onclick={handleTabChatter}
+                    >
+                        <lightning-icon icon-name="standard:feed" size="x-small" class="slds-m-right_xx-small"></lightning-icon>
+                        Chatter
+                    </button>
+                </div>
+
+                <!-- ===== 活動タブ ===== -->
+                <template if:true={isActivityTab}>
+
+                    <!-- 活動種別切り替え -->
+                    <div class="slds-m-bottom_medium">
+                        <lightning-radio-group
+                            name="activityType"
+                            label="種別"
+                            options={activityTypeOptions}
+                            value={activityType}
+                            type="button"
+                            onchange={handleActivityTypeChange}
+                        ></lightning-radio-group>
+                    </div>
+
+                    <!-- 件名（共通） -->
+                    <lightning-input
+                        label="件名"
+                        value={activitySubject}
+                        placeholder="例：〇〇社 打ち合わせ"
+                        required
+                        onchange={handleSubjectChange}
+                        class="slds-m-bottom_small"
+                    ></lightning-input>
+
+                    <!-- 種別（活動の記録のみ） -->
+                    <template if:true={isActionType}>
+                        <lightning-combobox
+                            label="種別"
+                            placeholder="選択してください"
+                            options={actionSubTypeOptions}
+                            value={actionSubType}
+                            onchange={handleActionSubTypeChange}
+                            class="slds-m-bottom_small"
+                        ></lightning-combobox>
+                    </template>
+
+                    <!-- ToDo の場合 -->
+                    <template if:true={isTodoType}>
+                        <lightning-input
+                            type="date"
+                            label="期日"
+                            value={todoDueDate}
+                            onchange={handleDueDateChange}
+                            class="slds-m-bottom_small"
+                        ></lightning-input>
+
+                        <lightning-combobox
+                            label="優先度"
+                            options={priorityOptions}
+                            value={todoPriority}
+                            onchange={handlePriorityChange}
+                            class="slds-m-bottom_small"
+                        ></lightning-combobox>
+                    </template>
+
+                    <!-- 行動（カレンダー）の場合 -->
+                    <template if:true={isEventType}>
+                        <lightning-layout multiple-rows>
+                            <lightning-layout-item size="12" medium-device-size="6" padding="around-small">
+                                <lightning-input
+                                    type="datetime"
+                                    label="開始日時"
+                                    value={actionStartDateTime}
+                                    required
+                                    onchange={handleStartDateTimeChange}
+                                ></lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12" medium-device-size="6" padding="around-small">
+                                <lightning-input
+                                    type="datetime"
+                                    label="終了日時"
+                                    value={actionEndDateTime}
+                                    required
+                                    onchange={handleEndDateTimeChange}
+                                ></lightning-input>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </template>
+
+                    <!-- 説明・コメント（共通） -->
+                    <lightning-textarea
+                        label="説明・コメント"
+                        value={activityComment}
+                        placeholder="内容を入力してください..."
+                        max-length="32000"
+                        onchange={handleCommentChange}
+                        class="slds-m-bottom_small"
+                    ></lightning-textarea>
+                </template>
+
+                <!-- ===== Chatterタブ ===== -->
+                <template if:true={isChatterTab}>
+                    <lightning-textarea
+                        label="投稿内容"
+                        value={chatterBody}
+                        placeholder="この商談についてコメントを入力..."
+                        max-length="10000"
+                        required
+                        onchange={handleChatterBodyChange}
+                        class="slds-m-bottom_small"
+                        rows="6"
+                    ></lightning-textarea>
+
+                    <p class="slds-text-body_small slds-text-color_weak">
+                        ※ この商談レコードのChatterフィードに投稿されます
+                    </p>
+                </template>
+
+                <!-- ローディング -->
+                <template if:true={isSaving}>
+                    <div class="slds-is-relative slds-m-top_small">
+                        <lightning-spinner alternative-text="保存中..." size="small"></lightning-spinner>
+                    </div>
+                </template>
+            </div>
+
+            <!-- フッター -->
+            <footer class="slds-modal__footer">
+                <lightning-button
+                    label="キャンセル"
+                    onclick={handleClose}
+                    class="slds-m-right_small"
+                ></lightning-button>
+                <lightning-button
+                    label={saveButtonLabel}
+                    variant="brand"
+                    onclick={handleSave}
+                    disabled={isSaving}
+                ></lightning-button>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>
